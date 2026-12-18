@@ -3,78 +3,105 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fffaf7">
     <title>My Favorites</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        .card-img-top {
-            height: 200px;
-            object-fit: cover;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 
-<body class="bg-light">
-    <div class="container py-5">
-        <div class="text-center mb-5">
-            <h1>My Favorites</h1>
-            <p class="text-muted fs-5">Taro Yamada のお気に入り紹介</p>
-        </div>
+<body>
+    <main class="container favorites-page">
+        <header class="page-heading text-center">
+            <span class="heading-sparkle" aria-hidden="true">✳</span>
+            <p class="eyebrow">A LITTLE COLLECTION OF JOY</p>
+            <h1>わたしの <span>すきなもの</span></h1>
+            <p class="heading-note">Taro Yamada の、心がふわっとするお気に入り。</p>
+            <span class="heading-decoration" aria-hidden="true">☁</span>
+        </header>
 
-        <div class="row row-cols-1 row-cols-md-3 g-4">
+        <section class="fun-zone" aria-label="お気に入りのあそび">
+            <div class="fun-toolbar">
+                <p class="like-counter" aria-live="polite">
+                    <span aria-hidden="true">♡</span> すき！ <strong id="like-count">0</strong>
+                </p>
+                <button class="surprise-button" id="surprise-button" type="button">
+                    今日のおすすめをひらく <span aria-hidden="true">✦</span>
+                </button>
+            </div>
+            <p class="recommendation" id="recommendation" role="status" hidden></p>
+        </section>
 
+        <section class="row row-cols-1 row-cols-md-3 g-4 favorites-grid" aria-label="お気に入りの紹介">
             <div class="col">
-                <div class="card h-100 shadow-sm">
-                    <img src="img/img1.jpg" class="card-img-top" alt="お気に入り1の画像">
+                <article class="card favorite-card h-100">
+                    <div class="card-image-wrap">
+                        <img src="img/img1.jpg" class="card-img-top" alt="緑の森の向こうに広がる青い海">
+                        <span class="photo-sticker" aria-hidden="true">✿</span>
+                    </div>
                     <div class="card-body">
-                        <h5 class="card-title">〇〇（好きなゲーム/アニメなど）</h5>
-
-                        <p class="card-text">
-                            ここにお気に入りの理由や、おすすめのポイントを書きます。<br>
-                            （例：世界観が好きで、毎日遊んでいます！）
-                        </p>
+                        <p class="card-kicker">01 · MY HAPPY PLACE</p>
+                        <h2 class="card-title">森と海の景色</h2>
+                        <p class="card-text">緑の向こうに海が見える景色がお気に入り。深呼吸すると、気持ちまでゆっくりほどけていきます。</p>
                     </div>
-                    <div class="card-footer bg-white border-top-0">
-                        <span class="badge bg-primary">カテゴリ1</span>
+                    <div class="card-footer">
+                        <span class="category-pill category-nature">おでかけ</span>
+                        <button class="like-button" type="button" aria-pressed="false" aria-label="森と海の景色をお気に入りにする">
+                            <span class="button-heart" aria-hidden="true">♡</span>
+                            <span class="like-label">すき！</span>
+                        </button>
                     </div>
-                </div>
+                </article>
             </div>
 
             <div class="col">
-                <div class="card h-100 shadow-sm">
-                    <img src="img/img2.jpg" class="card-img-top" alt="お気に入り2の画像">
+                <article class="card favorite-card h-100">
+                    <div class="card-image-wrap">
+                        <img src="img/img2.jpg" class="card-img-top" alt="本や文房具が並ぶ明るいデスク">
+                        <span class="photo-sticker" aria-hidden="true">✧</span>
+                    </div>
                     <div class="card-body">
-                        <h5 class="card-title">〇〇（好きな食べ物/場所など）</h5>
-
-                        <p class="card-text">
-                            ここにお気に入りの理由や、おすすめのポイントを書きます。<br>
-                            （例：ここのラーメンが一番美味しいです。）
-                        </p>
+                        <p class="card-kicker">02 · LITTLE ROUTINE</p>
+                        <h2 class="card-title">お気に入りのデスク</h2>
+                        <p class="card-text">本や文房具を並べて、自分だけの作業スペースに。ここで過ごす時間が、毎日の小さな楽しみです。</p>
                     </div>
-                    <div class="card-footer bg-white border-top-0">
-                        <span class="badge bg-success">カテゴリ2</span>
+                    <div class="card-footer">
+                        <span class="category-pill category-desk">日々のこと</span>
+                        <button class="like-button" type="button" aria-pressed="false" aria-label="お気に入りのデスクをお気に入りにする">
+                            <span class="button-heart" aria-hidden="true">♡</span>
+                            <span class="like-label">すき！</span>
+                        </button>
                     </div>
-                </div>
+                </article>
             </div>
 
             <div class="col">
-                <div class="card h-100 shadow-sm">
-                    <img src="img/img3.jpg" class="card-img-top" alt="お気に入り3の画像">
+                <article class="card favorite-card h-100">
+                    <div class="card-image-wrap">
+                        <img src="img/img3.jpg" class="card-img-top" alt="あたたかい飲み物が入ったお気に入りのマグカップ">
+                        <span class="photo-sticker" aria-hidden="true">☕</span>
+                    </div>
                     <div class="card-body">
-                        <h5 class="card-title">〇〇（おすすめの映画/本など）</h5>
-
-                        <p class="card-text">
-                            ここにお気に入りの理由や、おすすめのポイントを書きます。<br>
-                            （例：ラストシーンが感動的でおすすめです！）
-                        </p>
+                        <p class="card-kicker">03 · SLOW MOMENT</p>
+                        <h2 class="card-title">ほっとするコーヒー時間</h2>
+                        <p class="card-text">お気に入りのマグでひと休み。あたたかい飲み物を片手に過ごす、静かな時間が好きです。</p>
                     </div>
-                    <div class="card-footer bg-white border-top-0">
-                        <span class="badge bg-danger">カテゴリ3</span>
+                    <div class="card-footer">
+                        <span class="category-pill category-coffee">リラックス</span>
+                        <button class="like-button" type="button" aria-pressed="false" aria-label="ほっとするコーヒー時間をお気に入りにする">
+                            <span class="button-heart" aria-hidden="true">♡</span>
+                            <span class="like-label">すき！</span>
+                        </button>
                     </div>
-                </div>
+                </article>
             </div>
+        </section>
 
-        </div>
-    </div>
+        <footer class="page-footer">
+            <span aria-hidden="true">♡</span> made of little things <span aria-hidden="true">♡</span>
+        </footer>
+    </main>
+    <script src="app.js" defer></script>
 </body>
 
 </html>
